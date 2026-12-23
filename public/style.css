@@ -1,0 +1,155 @@
+/* ═══════════════════════════════════════════════════════
+   LIFE.OS — the whole UI is ONE character grid.
+   No borders, no shadows, no gradients: every line you see
+   is a box-drawing glyph painted into a text buffer.
+   ═══════════════════════════════════════════════════════ */
+
+:root, [data-theme="phosphor"] {
+  --bg:#040806; --fg:#4ee38c; --bright:#ccffe2; --dim:#1f6b46; --dimmer:#11402a;
+  --acc:#00ff9c; --acc2:#00d4ff; --warn:#ffcc33; --bad:#ff5f6d;
+  --h1:#125c38; --h2:#1c9e5c; --h3:#33e084; --h4:#a6ffcd;
+  --scan:rgba(0,255,156,.03); --glow:0 0 6px rgba(0,255,156,.30);
+}
+[data-theme="amber"] {
+  --bg:#0d0903; --fg:#e8a951; --bright:#ffe3b8; --dim:#8a5f22; --dimmer:#4d3512;
+  --acc:#ffb000; --acc2:#ff7a3d; --warn:#ffd966; --bad:#ff6b4a;
+  --h1:#5e3c0e; --h2:#9c6712; --h3:#d88f1a; --h4:#ffcf85;
+  --scan:rgba(255,176,0,.035); --glow:0 0 6px rgba(255,176,0,.30);
+}
+[data-theme="cyber"] {
+  --bg:#05070d; --fg:#7cc4ea; --bright:#e6f6ff; --dim:#35527a; --dimmer:#1f3149;
+  --acc:#22d3ee; --acc2:#f472d0; --warn:#fbbf24; --bad:#fb7185;
+  --h1:#14506b; --h2:#1d84a8; --h3:#22b8d8; --h4:#8beeff;
+  --scan:rgba(34,211,238,.035); --glow:0 0 6px rgba(34,211,238,.32);
+}
+[data-theme="ice"] {
+  --bg:#0a0f16; --fg:#9fbdd6; --bright:#eaf4ff; --dim:#46617a; --dimmer:#2b3e50;
+  --acc:#88c0d0; --acc2:#b48ead; --warn:#ebcb8b; --bad:#bf616a;
+  --h1:#274a5e; --h2:#3a7690; --h3:#5fa3bd; --h4:#b3dcea;
+  --scan:rgba(136,192,208,.03); --glow:0 0 6px rgba(136,192,208,.26);
+}
+[data-theme="synth"] {
+  --bg:#0d0618; --fg:#cf96e8; --bright:#fbeaff; --dim:#6f4299; --dimmer:#432861;
+  --acc:#ff2e97; --acc2:#00e5ff; --warn:#ffd166; --bad:#ff5470;
+  --h1:#5a1f66; --h2:#9c2e8f; --h3:#e0479f; --h4:#ff9ed2;
+  --scan:rgba(255,46,151,.04); --glow:0 0 7px rgba(255,46,151,.34);
+}
+[data-theme="paper"] {
+  --bg:#f2efe6; --fg:#3a382f; --bright:#000; --dim:#87806f; --dimmer:#b3ac9a;
+  --acc:#9a3412; --acc2:#1d4ed8; --warn:#a16207; --bad:#b91c1c;
+  --h1:#d8cfb4; --h2:#bda070; --h3:#9c6f34; --h4:#6b3410;
+  --scan:rgba(0,0,0,.014); --glow:none;
+}
+
+/* cyberspace.online-inspired: black + warm cream ink, quiet grey rules */
+[data-theme="cyberspace"] {
+  --bg:#000000; --fg:#efe5c0; --bright:#fff8dc; --dim:#a89984; --dimmer:#3a3a3a;
+  --acc:#efe5c0; --acc2:#e0a044; --warn:#e0a044; --bad:#e06c5a;
+  --h1:#4a4536; --h2:#7d7459; --h3:#b8ad86; --h4:#efe5c0;
+  --img:#efe5c0; --scan:rgba(239,229,192,.02); --glow:none;
+}
+[data-theme="c64"] {
+  --bg:#2a2ab8; --fg:#c8c8ff; --bright:#ffffff; --dim:#8484e6; --dimmer:#4f4fd0;
+  --acc:#ffffff; --acc2:#aaccff; --warn:#ffee77; --bad:#ff7777;
+  --h1:#4444cc; --h2:#6f6fe8; --h3:#a8a8ff; --h4:#ffffff;
+  --img:#d8d8ff; --scan:rgba(255,255,255,.03); --glow:none;
+}
+[data-theme="lcd"] {
+  --bg:#eaeae4; --fg:#1c1f1d; --bright:#000000; --dim:#58625e; --dimmer:#9aa49d;
+  --acc:#000000; --acc2:#3a5a48; --warn:#7a5a10; --bad:#9a2a2a;
+  --h1:#c8d0c4; --h2:#9aa49d; --h3:#58625e; --h4:#1c1f1d;
+  --img:#000000; --scan:rgba(0,0,0,.02); --glow:none;
+}
+/* CRT mode: neutral greys, like a terminal with no colour of its own — the tube shader in
+   crt.js supplies the phosphor. The few hues survive according to each preset's chroma. */
+[data-theme="crt"] {
+  --bg:#000000; --fg:#c4c4c4; --bright:#ffffff; --dim:#858585; --dimmer:#4c4c4c; --ghost:#2e2e2e; --hov:#383838;
+  --acc:#e8e8e8; --acc2:#8fd8ff; --warn:#ffd23c; --bad:#ff6a58;
+  --h1:#484848; --h2:#7c7c7c; --h3:#b8b8b8; --h4:#ffffff;
+  --img:#f0f0f0; --scan:transparent; --glow:none;
+}
+[data-theme="phosphor"] { --img:#8dffc0; }
+[data-theme="amber"] { --img:#ffcf85; }
+[data-theme="cyber"] { --img:#9ce8ff; }
+[data-theme="ice"] { --img:#d6ebf7; }
+[data-theme="synth"] { --img:#ff9ed2; }
+[data-theme="paper"] { --img:#2a2820; }
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; height:100dvh; background:var(--bg); overflow:hidden; overscroll-behavior:none; }
+
+.scr {
+  font-family:"Cascadia Mono","Consolas","DejaVu Sans Mono","Menlo","Liberation Mono",monospace;
+  font-variant-ligatures:none;
+  font-kerning:none;
+  white-space:pre;
+  color:var(--fg);
+  background:var(--bg);
+  padding:6px 8px;
+  padding-top:calc(6px + env(safe-area-inset-top));
+  padding-bottom:calc(6px + env(safe-area-inset-bottom));
+  height:100%;
+  height:100dvh;
+  overflow:hidden;
+  letter-spacing:0;
+  text-rendering:geometricPrecision;
+  -webkit-font-smoothing:antialiased;
+  cursor:default;
+  user-select:none;
+  touch-action:none;
+}
+
+@media (max-width:600px) {
+  .scr { font-size:12px; }
+}
+
+/* colour classes painted per-run by the renderer */
+.a  { color:var(--acc);   text-shadow:var(--glow); }
+.a2 { color:var(--acc2); }
+.b  { color:var(--bright); }
+.d  { color:var(--dim); }
+.dd { color:var(--dimmer); }
+.ghost { color:var(--dimmer); opacity:.55; text-shadow:none; }
+.w  { color:var(--warn); }
+.e  { color:var(--bad); }
+.h1 { color:var(--h1); } .h2 { color:var(--h2); }
+.h3 { color:var(--h3); } .h4 { color:var(--h4); text-shadow:var(--glow); }
+/* hovered click target — painted by the renderer across the whole region */
+.hov { background:var(--dimmer); color:var(--bright); }
+.rev { background:var(--acc); color:var(--bg); text-shadow:none; }
+.revd { background:var(--dimmer); color:var(--bright); text-shadow:none; }
+
+/* one div per terminal row, pinned to the measured cell height so fallback
+   glyphs (⏮ ❚ ⇄ …) can't make a row taller and throw off click targeting */
+.row { overflow:hidden; }
+/* a fallback glyph boxed to exactly one cell (see glyphOk in app.js) */
+.g { display:inline-block; width:var(--cw, 8px); height:var(--ch, 17px); line-height:var(--ch, 17px); vertical-align:top; font-style:normal; text-align:center; overflow:hidden; }
+
+/* offscreen input that captures every keystroke */
+.kbd {
+  position:fixed; left:-9999px; top:0; width:1px; height:1px;
+  opacity:0; border:0; padding:0;
+}
+
+.crt {
+  position:fixed; inset:0; pointer-events:none; z-index:9;
+  background:repeating-linear-gradient(0deg,var(--scan) 0 1px,transparent 1px 3px);
+  mix-blend-mode:screen;
+}
+[data-theme="paper"] .crt { mix-blend-mode:multiply; }
+
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+
+/* dithered images: real pixels on a layer above the character grid (below the scanlines) */
+.gfx { position:fixed; inset:0; pointer-events:none; z-index:5; }
+.gfx .dither { position:absolute; image-rendering:pixelated; image-rendering:crisp-edges; }
+.gfx.faded { opacity:.18; }
+.gfx .painted { position:absolute; }
+
+/* ── CRT mode (crt.js) ── the grid keeps running, invisible, under the tube */
+@font-face { font-family:"LifeCRT"; src:url("/fonts/greybeard-12.woff2") format("woff2"); }
+.tube { display:none; position:fixed; inset:0; width:100%; height:100%; z-index:20; touch-action:none; }
+.crt-on .tube { display:block; }
+.crt-on .scr { opacity:0; }
+.crt-on .gfx { visibility:hidden; }
+.crt-on .crt { display:none; }

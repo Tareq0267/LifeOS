@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime data: spotify tokens, journal, chat log, limits, layout
+data/
+
+# local screenshots
+*.png
+!public/**/*.png
+
+node_modules/
+
+# your own settings: created from config.example.json on first run, and the dashboard writes to it
+config.json

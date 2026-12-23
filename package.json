@@ -1,0 +1,17 @@
+{
+  "name": "lifeos",
+  "version": "1.0.0",
+  "description": "A terminal-style personal dashboard with a CRT tube, an e-ink mode and weather on the glass. Runs locally, zero dependencies.",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node scripts/launch.js",
+    "stop": "node scripts/launch.js stop",
+    "server": "node dash.js",
+    "doctor": "node scripts/setup.js --check"
+  }
+}
